@@ -6,24 +6,24 @@
 
 export const siteConfig = {
   // === Group Identity ===
-  name: "Frankfurt AI Safety",
-  shortName: "Frankfurt AI Safety",
-  city: "Frankfurt",
+  name: "AI Safety Bonn",
+  shortName: "AI Safety Bonn",
+  city: "Bonn",
 
   cityImage: "/city.jpg", // City skyline photo — replace with your own
 
   tagline: "We are committed to reducing catastrophic risks from advanced AI systems by promoting responsible AI development.",
 
   description:
-    "Frankfurt AI Safety is a local group dedicated to reducing the risks posed by advanced AI systems. We empower people in the Frankfurt region to engage with AI safety and develop the skills to address this pressing problem.",
+    "AI Safety Bonn is a local group dedicated to reducing the risks posed by advanced AI systems. We empower people in the Bonn region to engage with AI safety and develop the skills to address this pressing problem.",
 
   // === Links ===
   links: {
-    whatsapp: "https://chat.whatsapp.com/GhJC4HfZwkiIAvA85U6w7V",
+    whatsapp: "",
     telegram: "",
-    email: "info@frankfurtaisafety.org",
+    email: "info@aisafetybonn.org",
     instagram: "",
-    calendarUrl: "https://calendar.google.com/calendar/embed?src=d730ada09a8e1b31dd37d6fff91669151abb3e9fd0d247732162b95ed665d722%40group.calendar.google.com&ctz=Europe%2FBerlin",
+    calendarUrl: "https://calendar.google.com/calendar/embed?src=8263d5160ad5bf5b0c71773444aa60200a51350c2f14682c15f965543e763f17%40group.calendar.google.com&ctz=Europe%2FBerlin",
   },
 
   // === Affiliation ===
