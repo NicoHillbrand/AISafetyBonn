@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "../config";
+import ThemeToggle from "./ThemeToggle.astro";
 ---
 
 <nav class="fixed top-0 left-0 right-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border">
@@ -14,6 +15,7 @@ import { siteConfig } from "../config";
         <a href="#about" class="text-sm text-text-secondary hover:text-text-primary transition-colors">About</a>
         <a href="#calendar" class="text-sm text-text-secondary hover:text-text-primary transition-colors">Calendar</a>
         <a href="#resources" class="text-sm text-text-secondary hover:text-text-primary transition-colors">Resources</a>
+        <ThemeToggle id="theme-toggle" />
         <a
           href={siteConfig.links.whatsapp || "#"}
           target={siteConfig.links.whatsapp ? "_blank" : undefined}
@@ -25,7 +27,8 @@ import { siteConfig } from "../config";
       </div>
 
       <!-- Mobile Menu Button -->
-      <div class="flex sm:hidden items-center gap-3">
+      <div class="flex sm:hidden items-center gap-2">
+        <ThemeToggle id="theme-toggle-mobile" />
         <a
           href={siteConfig.links.whatsapp || "#"}
           target={siteConfig.links.whatsapp ? "_blank" : undefined}
@@ -54,6 +57,31 @@ import { siteConfig } from "../config";
 </nav>
 
 <script>
+  function syncThemeUi(root) {
+    const light = root.classList.contains("light");
+    document.querySelectorAll(".theme-icon-dark").forEach((el) => el.classList.toggle("hidden", light));
+    document.querySelectorAll(".theme-icon-light").forEach((el) => el.classList.toggle("hidden", !light));
+    const label = light ? "Switch to dark mode" : "Switch to light mode";
+    document.querySelectorAll("#theme-toggle, #theme-toggle-mobile").forEach((btn) => {
+      btn.setAttribute("aria-label", label);
+    });
+  }
+
+  function toggleTheme() {
+    const root = document.documentElement;
+    root.classList.toggle("light");
+    const mode = root.classList.contains("light") ? "light" : "dark";
+    try {
+      localStorage.setItem("theme", mode);
+    } catch (_) {}
+    syncThemeUi(root);
+  }
+
+  syncThemeUi(document.documentElement);
+
+  document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
+  document.getElementById("theme-toggle-mobile")?.addEventListener("click", toggleTheme);
+
   const btn = document.getElementById("mobile-menu-btn");
   const menu = document.getElementById("mobile-menu");
   btn?.addEventListener("click", () => menu?.classList.toggle("hidden"));

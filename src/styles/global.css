@@ -27,6 +27,27 @@ html {
 body {
   background-color: var(--color-bg);
   color: var(--color-text-primary);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+html.light {
+  --color-bg: #f8f8fc;
+  --color-bg-alt: #f0f0f6;
+  --color-bg-card: #ffffff;
+  --color-bg-card-hover: #f4f4fa;
+
+  --color-text-primary: #12121a;
+  --color-text-secondary: #4b4b5c;
+  --color-text-muted: #71718a;
+
+  --color-border: #e2e2ec;
+  --color-border-light: #d0d0dc;
+}
+
+html.light .calendar-embed iframe {
+  filter: none;
 }
 
 .fade-in-section {

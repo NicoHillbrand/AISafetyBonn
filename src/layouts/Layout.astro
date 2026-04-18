@@ -24,6 +24,17 @@ const description = siteConfig.tagline;
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (stored === "light") document.documentElement.classList.add("light");
+          else if (stored === "dark") document.documentElement.classList.remove("light");
+          else if (!prefersDark) document.documentElement.classList.add("light");
+        } catch (_) {}
+      })();
+    </script>
     <title>{title}</title>
   </head>
   <body class="font-sans antialiased">
