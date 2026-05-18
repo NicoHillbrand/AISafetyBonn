@@ -9,9 +9,14 @@ const formatDate = (value: string) =>
     year: "numeric",
   });
 
-const sortedEvents = [...siteConfig.events].sort((a, b) =>
-  `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`)
-);
+const parseEventDateTime = (date: string, time: string) =>
+  new Date(`${date}T${time}:00`);
+
+const upcomingEvents = [...siteConfig.events]
+  .filter((event) => parseEventDateTime(event.date, event.time) > new Date())
+  .sort((a, b) =>
+    `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`)
+  );
 ---
 
 <section id="calendar" class="py-16 sm:py-20">
@@ -20,34 +25,66 @@ const sortedEvents = [...siteConfig.events].sort((a, b) =>
       Calendar
     </h2>
 
-    {sortedEvents.length ? (
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {sortedEvents.map((event) => (
-          <a
-            href={event.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="block rounded-xl border border-border bg-bg-card p-5 hover:border-brand/60 hover:shadow-sm transition-all"
-          >
-            <p class="text-sm text-brand font-semibold mb-1">
-              {formatDate(event.date)} · {event.time}
-            </p>
-            <h3 class="text-base font-semibold text-text-primary mb-2">{event.title}</h3>
-            <p class="text-sm text-text-secondary mb-2">{event.description}</p>
-            <p class="text-sm text-text-muted">{event.location}</p>
-          </a>
-        ))}
-      </div>
-    ) : (
-      <div class="rounded-xl border border-border-light border-dashed p-12 text-center bg-bg-card">
-        <svg class="w-12 h-12 text-text-muted mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-        <p class="text-text-secondary mb-2">Events coming soon.</p>
-        <p class="text-text-muted text-sm">
-          Join our WhatsApp group to stay updated on meetup times!
-        </p>
-      </div>
-    )}
+    <div
+      id="calendar-events"
+      class:list={["grid grid-cols-1 md:grid-cols-2 gap-4", { hidden: !upcomingEvents.length }]}
+    >
+      {upcomingEvents.map((event) => (
+        <a
+          href={event.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-event-start={`${event.date}T${event.time}:00`}
+          class="block rounded-xl border border-border bg-bg-card p-5 hover:border-brand/60 hover:shadow-sm transition-all"
+        >
+          <p class="text-sm text-brand font-semibold mb-1">
+            {formatDate(event.date)} · {event.time}
+          </p>
+          <h3 class="text-base font-semibold text-text-primary mb-2">{event.title}</h3>
+          <p class="text-sm text-text-secondary mb-2">{event.description}</p>
+          <p class="text-sm text-text-muted">{event.location}</p>
+        </a>
+      ))}
+    </div>
+
+    <div
+      id="calendar-empty"
+      class:list={[
+        "rounded-xl border border-border-light border-dashed p-12 text-center bg-bg-card",
+        { hidden: upcomingEvents.length > 0 },
+      ]}
+    >
+      <svg class="w-12 h-12 text-text-muted mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+      </svg>
+      <p class="text-text-secondary mb-2">No upcoming events right now.</p>
+      <p class="text-text-muted text-sm">
+        Join our WhatsApp group to stay updated on meetup times!
+      </p>
+    </div>
+
+    <script>
+      function updateUpcomingEvents() {
+        const now = new Date();
+        const grid = document.getElementById("calendar-events");
+        const empty = document.getElementById("calendar-empty");
+        if (!grid || !empty) return;
+
+        let visibleCount = 0;
+
+        grid.querySelectorAll<HTMLElement>("[data-event-start]").forEach((card) => {
+          const eventStart = new Date(card.dataset.eventStart ?? "");
+          const isPast = eventStart <= now;
+
+          card.classList.toggle("hidden", isPast);
+          if (!isPast) visibleCount++;
+        });
+
+        grid.classList.toggle("hidden", visibleCount === 0);
+        empty.classList.toggle("hidden", visibleCount > 0);
+      }
+
+      updateUpcomingEvents();
+    </script>
   </div>
 </section>

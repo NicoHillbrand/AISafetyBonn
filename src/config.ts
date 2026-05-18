@@ -132,7 +132,7 @@ export const siteConfig = {
     },
     {
       title: "Technical AI Safety Reading Group",
-      date: "2026-04-28",
+      date: "2026-04-30",
       time: "17:00",
       location: "Poppelsdorf Campus, University of Bonn",
       description: "Bi-weekly in-depth reading group on technical AI safety.",
@@ -140,7 +140,7 @@ export const siteConfig = {
     },
     {
       title: "Technical AI Safety Reading Group",
-      date: "2026-05-12",
+      date: "2026-05-14",
       time: "17:00",
       location: "Poppelsdorf Campus, University of Bonn",
       description: "Bi-weekly in-depth reading group on technical AI safety.",
@@ -148,7 +148,7 @@ export const siteConfig = {
     },
     {
       title: "Technical AI Safety Reading Group",
-      date: "2026-05-26",
+      date: "2026-05-28",
       time: "17:00",
       location: "Poppelsdorf Campus, University of Bonn",
       description: "Bi-weekly in-depth reading group on technical AI safety.",
@@ -156,7 +156,7 @@ export const siteConfig = {
     },
     {
       title: "Technical AI Safety Reading Group",
-      date: "2026-06-09",
+      date: "2026-06-11",
       time: "17:00",
       location: "Poppelsdorf Campus, University of Bonn",
       description: "Bi-weekly in-depth reading group on technical AI safety.",
@@ -164,7 +164,7 @@ export const siteConfig = {
     },
     {
       title: "Technical AI Safety Reading Group",
-      date: "2026-06-23",
+      date: "2026-06-25",
       time: "17:00",
       location: "Poppelsdorf Campus, University of Bonn",
       description: "Bi-weekly in-depth reading group on technical AI safety.",
@@ -172,7 +172,7 @@ export const siteConfig = {
     },
     {
       title: "Technical AI Safety Reading Group",
-      date: "2026-07-07",
+      date: "2026-07-09",
       time: "17:00",
       location: "Poppelsdorf Campus, University of Bonn",
       description: "Bi-weekly in-depth reading group on technical AI safety.",
