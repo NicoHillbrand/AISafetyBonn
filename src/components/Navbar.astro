@@ -5,22 +5,25 @@ import ThemeToggle from "./ThemeToggle.astro";
 
 <nav class="fixed top-0 left-0 right-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="flex items-center justify-between h-14">
-      <a href="/" class="font-semibold text-text-primary">
-        {siteConfig.shortName}
+    <div class="flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-2.5">
+        <img src="/emblem.jpg" alt="" class="h-9 w-auto rounded-md" width="250" height="300" />
+        <span class="font-display text-sm font-semibold uppercase tracking-[0.18em] text-text-primary">
+          <span class="text-gradient">AI</span> Safety <span class="text-brand-light">Bonn</span>
+        </span>
       </a>
 
       <!-- Desktop Nav -->
       <div class="hidden sm:flex items-center gap-6">
-        <a href="#about" class="text-sm text-text-secondary hover:text-text-primary transition-colors">About</a>
-        <a href="#calendar" class="text-sm text-text-secondary hover:text-text-primary transition-colors">Calendar</a>
-        <a href="#resources" class="text-sm text-text-secondary hover:text-text-primary transition-colors">Resources</a>
+        <a href="#about" class="font-display text-xs uppercase tracking-[0.2em] text-text-secondary hover:text-brand-light transition-colors">About</a>
+        <a href="#calendar" class="font-display text-xs uppercase tracking-[0.2em] text-text-secondary hover:text-brand-light transition-colors">Calendar</a>
+        <a href="#resources" class="font-display text-xs uppercase tracking-[0.2em] text-text-secondary hover:text-brand-light transition-colors">Resources</a>
         <ThemeToggle id="theme-toggle" />
         <a
           href={siteConfig.links.whatsapp || "#"}
           target={siteConfig.links.whatsapp ? "_blank" : undefined}
           rel={siteConfig.links.whatsapp ? "noopener noreferrer" : undefined}
-          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand text-white text-sm font-medium hover:bg-brand-dark transition-colors"
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full btn-glow text-sm font-medium"
         >
           Join us!
         </a>
@@ -33,7 +36,7 @@ import ThemeToggle from "./ThemeToggle.astro";
           href={siteConfig.links.whatsapp || "#"}
           target={siteConfig.links.whatsapp ? "_blank" : undefined}
           rel={siteConfig.links.whatsapp ? "noopener noreferrer" : undefined}
-          class="inline-flex items-center px-3 py-1.5 rounded-full bg-brand text-white text-xs font-medium hover:bg-brand-dark transition-colors"
+          class="inline-flex items-center px-3 py-1.5 rounded-full btn-glow text-xs font-medium"
         >
           Join us!
         </a>
@@ -49,9 +52,9 @@ import ThemeToggle from "./ThemeToggle.astro";
   <!-- Mobile Menu -->
   <div id="mobile-menu" class="hidden sm:hidden bg-bg border-t border-border">
     <div class="px-4 py-3 space-y-2">
-      <a href="#about" class="block text-sm text-text-secondary hover:text-text-primary py-1">About</a>
-      <a href="#calendar" class="block text-sm text-text-secondary hover:text-text-primary py-1">Calendar</a>
-      <a href="#resources" class="block text-sm text-text-secondary hover:text-text-primary py-1">Resources</a>
+      <a href="#about" class="block font-display text-xs uppercase tracking-[0.2em] text-text-secondary hover:text-brand-light py-1.5">About</a>
+      <a href="#calendar" class="block font-display text-xs uppercase tracking-[0.2em] text-text-secondary hover:text-brand-light py-1.5">Calendar</a>
+      <a href="#resources" class="block font-display text-xs uppercase tracking-[0.2em] text-text-secondary hover:text-brand-light py-1.5">Resources</a>
     </div>
   </div>
 </nav>

@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  eyebrow?: string;
+}
+
+const { title, eyebrow } = Astro.props;
+---
+
+<div class="text-center mb-10">
+  {eyebrow && (
+    <div class="flex items-center justify-center gap-4 mb-3">
+      <span class="rule-left"></span>
+      <span class="text-xs font-display font-medium uppercase tracking-[0.35em] text-brand-light">
+        {eyebrow}
+      </span>
+      <span class="rule-right"></span>
+    </div>
+  )}
+  <h2 class="font-display text-2xl sm:text-3xl font-semibold uppercase tracking-[0.12em] text-text-primary">
+    {title}
+  </h2>
+</div>

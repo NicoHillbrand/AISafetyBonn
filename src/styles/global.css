@@ -1,23 +1,29 @@
 @import "tailwindcss";
 
+/*
+ * Palette derived from the AI Safety Bonn logo:
+ * deep night-blue background, electric cyan -> blue -> violet glow.
+ */
 @theme {
-  --color-brand: #6366f1;
-  --color-brand-light: #818cf8;
-  --color-brand-dark: #4f46e5;
+  --color-brand: #3b8cf6;
+  --color-brand-light: #47c8ff;
+  --color-brand-dark: #2563eb;
+  --color-accent: #6d5ef5;
 
-  --color-bg: #0f0f14;
-  --color-bg-alt: #16161d;
-  --color-bg-card: #1c1c26;
-  --color-bg-card-hover: #24242f;
+  --color-bg: #01010b;
+  --color-bg-alt: #060818;
+  --color-bg-card: #0a0e22;
+  --color-bg-card-hover: #0f1530;
 
-  --color-text-primary: #f0f0f5;
-  --color-text-secondary: #9c9cb0;
-  --color-text-muted: #6b6b80;
+  --color-text-primary: #f2f5fb;
+  --color-text-secondary: #b3b9c9;
+  --color-text-muted: #6f7790;
 
-  --color-border: #2a2a3a;
-  --color-border-light: #3a3a4a;
+  --color-border: #1a2142;
+  --color-border-light: #2a3563;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Exo 2", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -26,6 +32,11 @@ html {
 
 body {
   background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(59 140 246 / 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 40%, rgb(109 94 245 / 0.08), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 70%, rgb(71 200 255 / 0.06), transparent 70%);
+  background-attachment: fixed;
   color: var(--color-text-primary);
   transition:
     background-color 0.2s ease,
@@ -33,17 +44,108 @@ body {
 }
 
 html.light {
-  --color-bg: #f8f8fc;
-  --color-bg-alt: #f0f0f6;
+  --color-brand: #2563eb;
+  --color-brand-light: #0284c7;
+  --color-brand-dark: #1d4ed8;
+  --color-accent: #5b4de0;
+
+  --color-bg: #f5f7fd;
+  --color-bg-alt: #eaeef9;
   --color-bg-card: #ffffff;
-  --color-bg-card-hover: #f4f4fa;
+  --color-bg-card-hover: #f3f6fe;
 
-  --color-text-primary: #12121a;
-  --color-text-secondary: #4b4b5c;
-  --color-text-muted: #71718a;
+  --color-text-primary: #0a0f24;
+  --color-text-secondary: #414a63;
+  --color-text-muted: #6b7390;
 
-  --color-border: #e2e2ec;
-  --color-border-light: #d0d0dc;
+  --color-border: #dbe2f3;
+  --color-border-light: #c3cde8;
+}
+
+html.light body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(59 140 246 / 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 40%, rgb(109 94 245 / 0.06), transparent 70%);
+}
+
+/* Cyan -> blue -> violet, as in the logo's orbit ring */
+.text-gradient {
+  background: linear-gradient(90deg, #47c8ff, #3b8cf6 50%, #7c6cf7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .text-gradient {
+  background: linear-gradient(90deg, #0284c7, #2563eb 50%, #5b4de0);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.btn-glow {
+  background: linear-gradient(90deg, #6d5ef5, #3b8cf6 55%, #47c8ff);
+  color: #fff;
+  box-shadow: 0 0 18px rgb(59 140 246 / 0.35);
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 28px rgb(71 200 255 / 0.55);
+  filter: brightness(1.1);
+}
+
+/* Cards: thin blue edge that lights up on hover */
+.card-glow {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.card-glow:hover {
+  border-color: rgb(71 200 255 / 0.55);
+  background-color: var(--color-bg-card-hover);
+  box-shadow:
+    0 0 0 1px rgb(71 200 255 / 0.15),
+    0 0 28px rgb(59 140 246 / 0.22);
+  transform: translateY(-2px);
+}
+
+html.light .card-glow:hover {
+  box-shadow:
+    0 0 0 1px rgb(37 99 235 / 0.12),
+    0 8px 28px rgb(37 99 235 / 0.14);
+}
+
+/* "— BONN —" style divider lines */
+.rule-left,
+.rule-right {
+  height: 1px;
+  flex: 1 1 0;
+  max-width: 6rem;
+}
+
+.rule-left {
+  background: linear-gradient(90deg, transparent, var(--color-brand));
+}
+
+.rule-right {
+  background: linear-gradient(90deg, var(--color-brand), transparent);
+}
+
+.logo-frame {
+  background-color: #01010b;
+}
+
+.logo-glow {
+  box-shadow: 0 0 60px rgb(59 140 246 / 0.18);
+}
+
+/* In dark mode, feather the logo's square edges into the page background */
+html:not(.light) .logo-glow {
+  box-shadow: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 86%, transparent 100%);
 }
 
 html.light .calendar-embed iframe {

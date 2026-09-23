@@ -2,14 +2,21 @@
 import { siteConfig } from "../config";
 ---
 
-<section id="about" class="pt-28 pb-10 sm:pt-36 sm:pb-16">
-  <!-- Top: Name + tagline + CTA -->
+<section id="about" class="pt-24 pb-10 sm:pt-28 sm:pb-16">
+  <!-- Top: Logo + tagline + CTA -->
   <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center mb-16 sm:mb-20">
-    <h1 class="text-3xl sm:text-5xl font-bold text-text-primary mb-6 leading-tight">
-      {siteConfig.name}
-    </h1>
+    <h1 class="sr-only">{siteConfig.name}</h1>
+    <div class="logo-frame logo-glow mx-auto mb-8 w-full max-w-[26rem] rounded-3xl overflow-hidden">
+      <img
+        src="/logo.jpg"
+        alt={`${siteConfig.name} logo: a shield with the Bonn skyline, circled by a glowing orbit. Shaping intelligent futures. Together.`}
+        width="640"
+        height="640"
+        class="w-full h-auto"
+      />
+    </div>
 
-    <p class="text-lg sm:text-xl text-text-secondary leading-relaxed mb-10 max-w-2xl mx-auto">
+    <p class="text-lg sm:text-xl text-text-secondary leading-relaxed mb-12 max-w-2xl mx-auto">
       {siteConfig.tagline}
     </p>
 
@@ -18,9 +25,9 @@ import { siteConfig } from "../config";
         href={siteConfig.links.whatsapp || "#"}
         target={siteConfig.links.whatsapp ? "_blank" : undefined}
         rel={siteConfig.links.whatsapp ? "noopener noreferrer" : undefined}
-        class="block rounded-xl border border-border bg-bg-card p-5 hover:border-brand/60 hover:shadow-sm transition-all"
+        class="card-glow block rounded-xl p-5"
       >
-        <h3 class="text-base font-semibold text-text-primary mb-2">Join our WhatsApp group</h3>
+        <h3 class="font-display text-base font-semibold tracking-wide text-text-primary mb-2">Join our WhatsApp group</h3>
         <p class="text-sm text-text-secondary leading-relaxed">
           The easiest way to stay up-to-date with things related to AI Safety Bonn.
         </p>
@@ -30,9 +37,9 @@ import { siteConfig } from "../config";
         href="https://pause-ai-bonn.de/"
         target="_blank"
         rel="noopener noreferrer"
-        class="block rounded-xl border border-border bg-bg-card p-5 hover:border-brand/60 hover:shadow-sm transition-all"
+        class="card-glow block rounded-xl p-5"
       >
-        <h3 class="text-base font-semibold text-text-primary mb-2">PauseAI Bonn</h3>
+        <h3 class="font-display text-base font-semibold tracking-wide text-text-primary mb-2">PauseAI Bonn</h3>
         <p class="text-sm text-text-secondary leading-relaxed">
           Learn about PauseAI Bonn and how they focus on advocacy to reduce extreme AI risks.
         </p>
@@ -42,9 +49,9 @@ import { siteConfig } from "../config";
         href="https://listen.uni-bonn.de/wws/subscribe/aisafety?previous_action=info"
         target="_blank"
         rel="noopener noreferrer"
-        class="block rounded-xl border border-border bg-bg-card p-5 hover:border-brand/60 hover:shadow-sm transition-all"
+        class="card-glow block rounded-xl p-5"
       >
-        <h3 class="text-base font-semibold text-text-primary mb-2">AI Safety Reading Group email list</h3>
+        <h3 class="font-display text-base font-semibold tracking-wide text-text-primary mb-2">AI Safety Reading Group email list</h3>
         <p class="text-sm text-text-secondary leading-relaxed">
           Join our bi-weekly in-depth technical AI safety reading group (Thursdays, 5pm) at the
           Poppelsdorf Campus of the University of Bonn.
@@ -58,29 +65,33 @@ import { siteConfig } from "../config";
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
       <!-- What we do -->
       <div>
-        <h2 class="text-2xl font-bold text-text-primary mb-4">What we do</h2>
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-xs font-display font-medium uppercase tracking-[0.35em] text-brand-light">About us</span>
+          <span class="rule-right"></span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold uppercase tracking-[0.12em] text-text-primary mb-5">What we do</h2>
         <p class="text-text-secondary leading-relaxed mb-5">
           {siteConfig.description}
         </p>
         <p class="text-text-secondary mb-4">We do so by:</p>
         <ul class="space-y-3 text-text-secondary">
           <li class="flex items-start gap-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-light shadow-[0_0_8px_var(--color-brand-light)] mt-2 shrink-0"></span>
             <span>Educating ourselves with reading groups, workshops, events, and discussions.</span>
           </li>
           <li class="flex items-start gap-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-light shadow-[0_0_8px_var(--color-brand-light)] mt-2 shrink-0"></span>
             <span>Connecting with a community of people dedicated to this problem worldwide.</span>
           </li>
           <li class="flex items-start gap-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-light shadow-[0_0_8px_var(--color-brand-light)] mt-2 shrink-0"></span>
             <span>Supporting each other in making long-term plans to contribute to AI Safety through our career, engagement, or advocacy.</span>
           </li>
         </ul>
       </div>
 
       <!-- City image -->
-      <div class="relative rounded-2xl overflow-hidden aspect-[4/3]">
+      <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-border-light shadow-[0_0_40px_rgb(59_140_246/0.18)]">
         <img
           src={siteConfig.cityImage || "/city.jpg"}
           alt={`${siteConfig.city} skyline`}
@@ -88,7 +99,7 @@ import { siteConfig } from "../config";
           loading="lazy"
         />
         <!-- Dark overlay for dark mode compatibility -->
-        <div class="absolute inset-0 bg-gradient-to-t from-bg/60 via-transparent to-bg/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-bg/70 via-brand-dark/10 to-accent/20 mix-blend-normal"></div>
       </div>
     </div>
   </div>

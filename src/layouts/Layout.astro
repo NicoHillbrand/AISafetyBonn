@@ -18,20 +18,19 @@ const description = siteConfig.tagline;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:image" content="/logo.jpg" />
+    <meta name="theme-color" content="#01010b" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script is:inline>
       (function () {
         try {
-          var stored = localStorage.getItem("theme");
-          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          if (stored === "light") document.documentElement.classList.add("light");
-          else if (stored === "dark") document.documentElement.classList.remove("light");
-          else if (!prefersDark) document.documentElement.classList.add("light");
+          // Dark is the default; light only if the visitor chose it via the toggle
+          if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light");
         } catch (_) {}
       })();
     </script>

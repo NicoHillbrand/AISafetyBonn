@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "../config";
+import SectionHeading from "./SectionHeading.astro";
 
 const formatDate = (value: string) =>
   new Date(`${value}T00:00:00`).toLocaleDateString("en-GB", {
@@ -21,9 +22,7 @@ const upcomingEvents = [...siteConfig.events]
 
 <section id="calendar" class="py-16 sm:py-20">
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
-    <h2 class="text-2xl sm:text-3xl font-bold text-text-primary mb-8 text-center">
-      Calendar
-    </h2>
+    <SectionHeading eyebrow="Upcoming" title="Calendar" />
 
     <div
       id="calendar-events"
@@ -35,9 +34,9 @@ const upcomingEvents = [...siteConfig.events]
           target="_blank"
           rel="noopener noreferrer"
           data-event-start={`${event.date}T${event.time}:00`}
-          class="block rounded-xl border border-border bg-bg-card p-5 hover:border-brand/60 hover:shadow-sm transition-all"
+          class="card-glow block rounded-xl p-5"
         >
-          <p class="text-sm text-brand font-semibold mb-1">
+          <p class="text-xs font-display font-semibold uppercase tracking-[0.15em] text-brand-light mb-2">
             {formatDate(event.date)} · {event.time}
           </p>
           <h3 class="text-base font-semibold text-text-primary mb-2">{event.title}</h3>
@@ -50,7 +49,7 @@ const upcomingEvents = [...siteConfig.events]
     <div
       id="calendar-empty"
       class:list={[
-        "rounded-xl border border-border-light border-dashed p-12 text-center bg-bg-card",
+        "rounded-xl border border-border-light border-dashed p-12 text-center bg-bg-card/60",
         { hidden: upcomingEvents.length > 0 },
       ]}
     >

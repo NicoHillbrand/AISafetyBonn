@@ -1,23 +1,22 @@
 ---
 import { siteConfig } from "../config";
+import SectionHeading from "./SectionHeading.astro";
 ---
 
 <section id="resources" class="py-16 sm:py-20">
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
-    <h2 class="text-2xl sm:text-3xl font-bold text-text-primary mb-10 text-center">
-      Resources
-    </h2>
+    <SectionHeading eyebrow="Get started" title="Resources" />
 
     {Object.entries(siteConfig.resources).map(([category, items]) => (
       <div class="mb-10 last:mb-0">
-        <h3 class="text-sm font-semibold uppercase tracking-wider text-text-muted mb-4">{category}</h3>
+        <h3 class="font-display text-sm font-medium uppercase tracking-[0.25em] text-brand-light mb-4">{category}</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {items.map((resource) => (
             <a
               href={resource.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex items-start justify-between gap-3 p-4 rounded-xl bg-bg-card border border-border hover:border-border-light hover:bg-bg-card-hover transition-all"
+              class="card-glow group flex items-start justify-between gap-3 p-4 rounded-xl"
             >
               <div>
                 <h4 class="font-medium text-text-primary group-hover:text-brand-light transition-colors text-sm">
